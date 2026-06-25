@@ -160,3 +160,8 @@ pre{background:#141414;color:#d9ffd9;border-radius:18px;padding:14px;overflow:au
   .bottom-nav{height:84px}
   .nav span{font-size:9px}
 }
+
+
+/* Ajuste versión segura */
+.choice-grid.single{grid-template-columns:1fr}
+.admin-hint{position:relative;z-index:1;font-size:13px;text-align:center;margin-top:-8px}

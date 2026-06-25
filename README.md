@@ -19,9 +19,19 @@ Versión 1.0 de la web para GitHub Pages.
 - Diploma preparado.
 - Simulación de nueva temporada de agosto.
 
-## Código admin demo
+## Acceso admin
 
-DIAMOND
+En esta versión segura el botón de administradora no aparece en la portada.
+
+Para entrar como administradora, usa:
+
+`/bootcamp-verano-teamdiamond/?admin=1`
+
+Código provisional:
+
+`SUSI-ADMIN-2026`
+
+Cámbialo cuando quieras por otro código privado.
 
 ## Importante
 

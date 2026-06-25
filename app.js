@@ -1,6 +1,6 @@
 const STORAGE = "bootCampVeranoTeamdiamondV1";
 const DAYS = 31;
-const ADMIN_CODE = "DIAMOND";
+const ADMIN_CODE = "SUSI-ADMIN-2026";
 
 const motivators = [
   "Hoy solo necesitas avanzar 20 minutos. No hace falta épica, hace falta acción.",
@@ -67,6 +67,15 @@ function goHome(){
 }
 window.goHome = goHome;
 
+// Acceso oculto para administradora:
+// añade ?admin=1 al final de la URL
+if(new URLSearchParams(window.location.search).get("admin") === "1"){
+  $("coverView").classList.add("hidden");
+  $("topbar").classList.remove("hidden");
+  hideAll();
+  $("adminLoginView").classList.remove("hidden");
+}
+
 function fakeVideo(){
   alert("Aquí irá el enlace al vídeo explicativo del día. En esta versión queda preparado el botón.");
 }
@@ -104,10 +113,13 @@ $("participantBtn").addEventListener("click", () => {
   hideAll();
   $("participantRegisterView").classList.remove("hidden");
 });
-$("adminBtn").addEventListener("click", () => {
-  hideAll();
-  $("adminLoginView").classList.remove("hidden");
-});
+const adminBtn = $("adminBtn");
+if(adminBtn){
+  adminBtn.addEventListener("click", () => {
+    hideAll();
+    $("adminLoginView").classList.remove("hidden");
+  });
+}
 
 $("startParticipant").addEventListener("click", () => {
   const name = $("pName").value.trim();
@@ -143,7 +155,7 @@ $("startParticipant").addEventListener("click", () => {
 
 $("loginAdmin").addEventListener("click", () => {
   if($("adminCode").value.trim().toUpperCase() !== ADMIN_CODE){
-    alert("Código incorrecto. Para la demo usa DIAMOND.");
+    alert("Código incorrecto. Código admin incorrecto..");
     return;
   }
   const name = $("adminName").value;
