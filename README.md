@@ -40,3 +40,16 @@ Sirve para publicar, enseñar y probar el diseño.
 
 Para que todas las participantes compartan datos reales, ranking real y pruebas comunes,
 la siguiente fase será conectar la web a una base de datos como Firebase, Supabase o Airtable.
+
+
+## Versión 2 · Insignias
+
+Añadido sistema de logros:
+- Primer paso
+- Racha 7
+- Media vuelta
+- Perfumista en acción
+- Mente en crecimiento
+- Summer Finisher
+
+Las insignias se desbloquean automáticamente al subir pruebas y completar días.

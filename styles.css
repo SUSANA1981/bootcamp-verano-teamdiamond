@@ -165,3 +165,71 @@ pre{background:#141414;color:#d9ffd9;border-radius:18px;padding:14px;overflow:au
 /* Ajuste versión segura */
 .choice-grid.single{grid-template-columns:1fr}
 .admin-hint{position:relative;z-index:1;font-size:13px;text-align:center;margin-top:-8px}
+
+
+/* Insignias */
+.badges-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+  margin-top:14px;
+}
+.badge-card{
+  border:1px solid var(--line);
+  background:#fffaf0;
+  border-radius:18px;
+  padding:14px 10px;
+  text-align:center;
+  min-height:116px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:6px;
+}
+.badge-card .badge-icon{
+  font-size:30px;
+  filter:grayscale(1);
+  opacity:.45;
+}
+.badge-card.unlocked{
+  background:linear-gradient(180deg,#fff4bd,#fffdf8);
+  border-color:var(--gold);
+  box-shadow:0 0 0 4px rgba(231,185,0,.12);
+}
+.badge-card.unlocked .badge-icon{
+  filter:none;
+  opacity:1;
+}
+.badge-card strong{
+  font-size:14px;
+}
+.badge-card small{
+  color:var(--muted);
+  font-weight:800;
+  line-height:1.25;
+}
+.toast-achievement{
+  position:fixed;
+  left:50%;
+  bottom:92px;
+  transform:translateX(-50%);
+  width:calc(100% - 32px);
+  max-width:520px;
+  background:linear-gradient(135deg,#111,#7d6400);
+  color:white;
+  border:1px solid rgba(255,255,255,.16);
+  border-radius:24px;
+  padding:18px;
+  box-shadow:0 20px 50px rgba(0,0,0,.35);
+  z-index:999;
+  animation:popAchievement .45s ease;
+}
+.toast-achievement h3{margin:0 0 6px;color:#ffe887}
+.toast-achievement p{margin:0;color:#fff7d7}
+@keyframes popAchievement{
+  from{opacity:0;transform:translateX(-50%) translateY(20px) scale(.96)}
+  to{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}
+}
+@media(max-width:520px){
+  .badges-grid{grid-template-columns:1fr}
+}

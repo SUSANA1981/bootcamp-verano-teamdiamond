@@ -56,6 +56,50 @@ const demoParticipants = [
   {id:"1004", name:"Faby", surname:"Demo", sponsor:"Pilar Pérez", city:"Madrid", days:9, points:90, proofs:8, streak:9}
 ];
 
+
+const badgeDefinitions = [
+  {id:"first_step", icon:"👣", title:"Primer paso", desc:"Completa el día 1", check:(days, done)=>done.has(1)},
+  {id:"streak_7", icon:"🔥", title:"Racha 7", desc:"Completa 7 días", check:(days)=>days >= 7},
+  {id:"halfway", icon:"🌗", title:"Media vuelta", desc:"Completa 15 días", check:(days)=>days >= 15},
+  {id:"perfume_action", icon:"🌸", title:"Perfumista en acción", desc:"Completa cata o Starter Kit", check:(days, done)=>done.has(10) || done.has(11) || done.has(18) || done.has(25)},
+  {id:"mind_growth", icon:"🧠", title:"Mente en crecimiento", desc:"Completa el día 29", check:(days, done)=>done.has(29)},
+  {id:"summer_finisher", icon:"🏆", title:"Summer Finisher", desc:"Completa los 31 días", check:(days)=>days >= 31}
+];
+
+function getUnlockedBadges(participantId){
+  const db = getDB();
+  const done = new Set(db.proofs.filter(p => p.participantId === participantId).map(p => Number(p.day)));
+  const days = done.size;
+  return badgeDefinitions.filter(b => b.check(days, done)).map(b => b.id);
+}
+
+function renderBadges(participantId){
+  const container = $("badgesGrid");
+  if(!container) return;
+
+  const unlocked = new Set(getUnlockedBadges(participantId));
+
+  container.innerHTML = badgeDefinitions.map(badge => {
+    const isUnlocked = unlocked.has(badge.id);
+    return `
+      <div class="badge-card ${isUnlocked ? "unlocked" : ""}">
+        <div class="badge-icon">${isUnlocked ? badge.icon : "🔒"}</div>
+        <strong>${badge.title}</strong>
+        <small>${badge.desc}</small>
+      </div>
+    `;
+  }).join("");
+}
+
+function showAchievement(message){
+  const toast = document.createElement("div");
+  toast.className = "toast-achievement";
+  toast.innerHTML = `<h3>🏅 ¡Logro desbloqueado!</h3><p>${message}</p>`;
+  document.body.appendChild(toast);
+  setTimeout(() => toast.remove(), 4200);
+}
+
+
 let session = null;
 
 function $(id){ return document.getElementById(id); }
@@ -243,6 +287,7 @@ function renderParticipant(){
 
   renderCalendar(p.id, currentDay);
   renderGuide(currentDay);
+  renderBadges(p.id);
   renderRanking("participantRanking");
   renderProfile(p, proofs);
 }
@@ -286,6 +331,7 @@ $("saveProof").addEventListener("click", async () => {
     return;
   }
 
+  const beforeBadges = new Set(getUnlockedBadges(p.id));
   const media = await Promise.all(files.slice(0,5).map(fileToDataURL));
   const db = getDB();
   db.proofs.push({
@@ -307,7 +353,14 @@ $("saveProof").addEventListener("click", async () => {
   $("uploadMetric").value = "";
   $("uploadFiles").value = "";
 
-  alert("¡Prueba subida! Día completado 🎉");
+  const afterBadges = getUnlockedBadges(p.id);
+  const newBadgeId = afterBadges.find(id => !beforeBadges.has(id));
+  if(newBadgeId){
+    const badge = badgeDefinitions.find(b => b.id === newBadgeId);
+    showAchievement(`${badge.icon} ${badge.title}: ${badge.desc}`);
+  }else{
+    alert("¡Prueba subida! Día completado 🎉");
+  }
   showParticipantTab("pDashboard");
 });
 
@@ -335,6 +388,7 @@ function renderProfile(p, proofs){
     <div class="guide-block"><h3>${escapeHTML(p.name)} ${escapeHTML(p.surname)}</h3><p>ID: ${escapeHTML(p.id)}<br>Email: ${escapeHTML(p.email || "-")}<br>WhatsApp: ${escapeHTML(p.phone || "-")}<br>Equipo: ${escapeHTML(p.sponsor)}<br>Ciudad: ${escapeHTML(p.city || "-")}</p></div>
     <div class="guide-block"><h3>Objetivo</h3><p>${escapeHTML(p.goal || "Sin objetivo indicado")}</p></div>
     <div class="guide-block"><h3>Compromiso aceptado</h3><p>${escapeHTML(p.committedAt)}</p></div>
+    <div class="guide-block"><h3>Insignias desbloqueadas</h3><p>${getUnlockedBadges(p.id).length} de ${badgeDefinitions.length}</p></div>
   `;
 }
 
