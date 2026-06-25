@@ -1,0 +1,32 @@
+# Boot Camp Verano TEAMDIAMOND
+
+Versión 1.0 de la web para GitHub Pages.
+
+## Incluye
+
+- Portada profesional.
+- Entrada como participante o administradora.
+- Registro con nombre, apellidos, ID, email, WhatsApp, sponsor, ciudad y objetivo.
+- Compromiso inicial.
+- Dashboard de progreso.
+- Calendario de 31 días.
+- Guía rápida por día.
+- Botón preparado para vídeo.
+- Subida de pruebas.
+- Ranking.
+- Panel de administradoras.
+- Admin principal y admins por equipo.
+- Diploma preparado.
+- Simulación de nueva temporada de agosto.
+
+## Código admin demo
+
+DIAMOND
+
+## Importante
+
+Esta versión guarda los datos en el navegador de cada persona con localStorage.
+Sirve para publicar, enseñar y probar el diseño.
+
+Para que todas las participantes compartan datos reales, ranking real y pruebas comunes,
+la siguiente fase será conectar la web a una base de datos como Firebase, Supabase o Airtable.

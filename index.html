@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Boot Camp Verano · TEAMDIAMOND Academy</title>
+  <meta name="description" content="Boot Camp Verano TEAMDIAMOND Academy · 31 días para crear hábitos que generan resultados."/>
+  <meta name="theme-color" content="#E7B900"/>
+  <link rel="manifest" href="manifest.json"/>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <div class="app-shell">
+
+    <!-- PORTADA -->
+    <section id="coverView" class="cover-view">
+      <div class="cover-glow"></div>
+      <div class="cover-card">
+        <div class="academy-badge">💎 TEAMDIAMOND Academy</div>
+        <h1>☀️ BOOT CAMP VERANO</h1>
+        <h2>31 días para crear hábitos que generan resultados.</h2>
+        <p>
+          Un campamento práctico para pasar a la acción, trabajar tu negocio cada día
+          y construir constancia junto al equipo.
+        </p>
+
+        <div class="cover-benefits">
+          <div><span>💎</span><strong>Aprende</strong></div>
+          <div><span>🚀</span><strong>Actúa</strong></div>
+          <div><span>🏆</span><strong>Crece</strong></div>
+        </div>
+
+        <button class="primary big" onclick="goHome()">Comenzar el Boot Camp</button>
+
+        <p class="small-note">Versión 1.0 · Preparada para GitHub Pages</p>
+      </div>
+    </section>
+
+    <!-- CABECERA APP -->
+    <header id="topbar" class="topbar hidden">
+      <div>
+        <span class="pill">💎 TEAMDIAMOND Academy</span>
+        <h1>Boot Camp Verano</h1>
+      </div>
+      <button id="logoutBtn" class="ghost hidden">Salir</button>
+    </header>
+
+    <!-- HOME -->
+    <main id="homeView" class="view hidden">
+      <section class="hero">
+        <span class="badge">☀️ Reto de 31 días</span>
+        <h2>Elige cómo quieres entrar</h2>
+        <p>
+          Las participantes registran sus actividades y suben pruebas.
+          Las administradoras revisan el avance de su equipo.
+        </p>
+
+        <div class="choice-grid">
+          <button id="participantBtn" class="primary">Soy participante</button>
+          <button id="adminBtn" class="secondary">Soy administradora</button>
+        </div>
+
+        <div class="note">
+          <strong>Importante</strong>
+          <p>
+            Esta es la versión inicial para publicar en GitHub. Guarda datos en el navegador.
+            Para ranking compartido real entre todas, después la conectaremos a una base de datos.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <!-- REGISTRO PARTICIPANTE -->
+    <main id="participantRegisterView" class="view hidden">
+      <section class="card">
+        <h2>Compromiso de participación</h2>
+        <p class="muted">Rellena tus datos para comenzar el Boot Camp.</p>
+
+        <label>Nombre</label>
+        <input id="pName" placeholder="Ej: Susana"/>
+
+        <label>Apellidos</label>
+        <input id="pSurname" placeholder="Ej: Blanco"/>
+
+        <label>ID ESSENS / ID de participante</label>
+        <input id="pEssensId" placeholder="Ej: 123456"/>
+
+        <label>Email</label>
+        <input id="pEmail" type="email" placeholder="Ej: nombre@email.com"/>
+
+        <label>Teléfono / WhatsApp</label>
+        <input id="pPhone" placeholder="Ej: 600 000 000"/>
+
+        <label>Sponsor / administradora de tu equipo</label>
+        <select id="pSponsor">
+          <option value="Susana Blanco">Susana Blanco</option>
+          <option value="Nelly Pais">Nelly Pais</option>
+          <option value="Cristina Garrido">Cristina Garrido</option>
+          <option value="Pilar Pérez">Pilar Pérez</option>
+          <option value="Otra">Otra</option>
+        </select>
+
+        <label>Ciudad</label>
+        <input id="pCity" placeholder="Ej: Madrid"/>
+
+        <label>Objetivo del Boot Camp</label>
+        <textarea id="pGoal" placeholder="Ej: ser constante, perder el miedo, conseguir clientes, ampliar mi equipo..."></textarea>
+
+        <div class="commitment">
+          <h3>Mi compromiso</h3>
+          <p>
+            Me comprometo a participar en el Boot Camp Verano, dedicar tiempo diario a las actividades,
+            subir mis pruebas con honestidad y mantener una actitud de acción durante los 31 días.
+          </p>
+          <label class="check">
+            <input type="checkbox" id="pCommit"/>
+            <span>He leído y acepto el compromiso para comenzar el reto.</span>
+          </label>
+        </div>
+
+        <button id="startParticipant" class="primary full">Entrar al Boot Camp</button>
+      </section>
+    </main>
+
+    <!-- LOGIN ADMIN -->
+    <main id="adminLoginView" class="view hidden">
+      <section class="card">
+        <h2>Acceso administradora</h2>
+        <p class="muted">Cada administradora ve su equipo. La admin principal ve todos los equipos.</p>
+
+        <label>Administradora</label>
+        <select id="adminName">
+          <option value="Susana Blanco">Susana Blanco · Admin principal</option>
+          <option value="Nelly Pais">Nelly Pais · Admin equipo</option>
+          <option value="Cristina Garrido">Cristina Garrido · Admin equipo</option>
+          <option value="Pilar Pérez">Pilar Pérez · Admin equipo</option>
+        </select>
+
+        <label>Código admin</label>
+        <input id="adminCode" type="password" placeholder="Código demo: DIAMOND"/>
+
+        <button id="loginAdmin" class="primary full">Entrar como administradora</button>
+      </section>
+    </main>
+
+    <!-- APP PARTICIPANTE -->
+    <main id="participantApp" class="view hidden">
+      <section id="pDashboard" class="tab active">
+        <article class="progress-card">
+          <div class="progress-header">
+            <div>
+              <span class="pill dark">Mi progreso</span>
+              <h2 id="participantWelcome"></h2>
+              <p id="participantTeam"></p>
+            </div>
+            <div class="circle"><span id="pPercent">0%</span></div>
+          </div>
+          <div class="bar"><div id="pBar"></div></div>
+          <div class="stat-grid">
+            <div><strong id="pDays">0</strong><span>Días</span></div>
+            <div><strong id="pPoints">0</strong><span>Puntos</span></div>
+            <div><strong id="pProofs">0</strong><span>Pruebas</span></div>
+            <div><strong id="pStreak">0</strong><span>Racha</span></div>
+          </div>
+        </article>
+
+        <article class="card today-card">
+          <div class="section-title">
+            <h2 id="todayTitle">Día 1</h2>
+            <span id="todayStatus">Disponible</span>
+          </div>
+          <p id="motivationText"></p>
+          <div class="actions">
+            <button class="secondary" onclick="showParticipantTab('pDay')">📖 Leer guía</button>
+            <button class="secondary" onclick="fakeVideo()">▶ Ver vídeo</button>
+            <button class="primary" onclick="showParticipantTab('pUpload')">📷 Subir prueba</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="section-title">
+            <h2>Calendario del Boot Camp</h2>
+            <span>31 días</span>
+          </div>
+          <div id="calendar" class="calendar"></div>
+        </article>
+      </section>
+
+      <section id="pDay" class="tab">
+        <article class="card">
+          <div class="section-title">
+            <h2 id="dayGuideTitle"></h2>
+            <span>Guía rápida</span>
+          </div>
+          <div id="dayGuide"></div>
+          <button class="primary full" onclick="showParticipantTab('pUpload')">Subir prueba de esta actividad</button>
+        </article>
+      </section>
+
+      <section id="pUpload" class="tab">
+        <article class="card">
+          <h2>Subir prueba</h2>
+          <p class="muted">Sube captura, foto o vídeo corto. En esta versión se guarda en tu navegador.</p>
+
+          <label>Día</label>
+          <select id="uploadDay"></select>
+
+          <label>Qué has hecho</label>
+          <textarea id="uploadText" placeholder="Ej: publiqué en Wallapop, hice seguimiento a 10 personas, subí estados..."></textarea>
+
+          <label>Cantidad / resultado opcional</label>
+          <input id="uploadMetric" type="number" min="0" placeholder="Ej: 10 conversaciones, 25 mensajes..."/>
+
+          <label>Pruebas</label>
+          <input id="uploadFiles" type="file" accept="image/*,video/*" multiple/>
+
+          <button id="saveProof" class="primary full">Guardar prueba y completar día</button>
+        </article>
+      </section>
+
+      <section id="pRanking" class="tab">
+        <article class="card">
+          <div class="section-title">
+            <h2>🏆 Ranking</h2>
+            <span>Summer Boost</span>
+          </div>
+          <div id="participantRanking" class="ranking"></div>
+        </article>
+      </section>
+
+      <section id="pDiploma" class="tab">
+        <article class="card diploma-card">
+          <h2>🎓 Diploma</h2>
+          <p class="muted">Cuando completes el Boot Camp podrás solicitar tu diploma.</p>
+          <div class="diploma-preview">
+            <span>💎</span>
+            <h3>Diploma Boot Camp Verano</h3>
+            <p>Otorgado a:</p>
+            <strong id="diplomaName">Participante</strong>
+            <p>Por completar el reto de 31 días TEAMDIAMOND.</p>
+          </div>
+          <button class="secondary full" onclick="alert('Función preparada para la siguiente versión: generar PDF automático.')">🎓 Solicitar diploma</button>
+        </article>
+      </section>
+
+      <section id="pProfile" class="tab">
+        <article class="card">
+          <h2>Mi ficha</h2>
+          <div id="participantProfile"></div>
+        </article>
+      </section>
+    </main>
+
+    <!-- APP ADMIN -->
+    <main id="adminApp" class="view hidden">
+      <section id="aDashboard" class="tab active">
+        <article class="admin-hero">
+          <span class="pill dark">Panel admin</span>
+          <h2 id="adminWelcome"></h2>
+          <p id="adminScope"></p>
+        </article>
+
+        <article class="card">
+          <div class="section-title">
+            <h2>Resumen</h2>
+            <span>Temporada julio</span>
+          </div>
+          <div class="stat-grid light">
+            <div><strong id="aParticipants">0</strong><span>Participantes</span></div>
+            <div><strong id="aProofs">0</strong><span>Pruebas</span></div>
+            <div><strong id="aCompleted">0</strong><span>Días completados</span></div>
+            <div><strong id="aAvg">0%</strong><span>Media</span></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="section-title">
+            <h2>Mi equipo</h2>
+            <span id="teamFilterLabel"></span>
+          </div>
+          <div id="adminParticipants"></div>
+        </article>
+      </section>
+
+      <section id="aRanking" class="tab">
+        <article class="card">
+          <h2>🏆 Ranking global</h2>
+          <div id="adminRanking" class="ranking"></div>
+        </article>
+      </section>
+
+      <section id="aProofs" class="tab">
+        <article class="card">
+          <h2>📷 Pruebas subidas</h2>
+          <div id="adminProofs"></div>
+        </article>
+      </section>
+
+      <section id="aSeason" class="tab">
+        <article class="card">
+          <h2>Nueva temporada</h2>
+          <p class="muted">El 1 de agosto se puede crear nueva temporada y poner contadores a cero sin perder historial.</p>
+          <button id="newSeasonBtn" class="primary full">Simular nueva temporada: Agosto</button>
+          <button id="exportDataBtn" class="secondary full">Exportar datos demo</button>
+          <button id="resetDemoBtn" class="danger full">Borrar datos demo</button>
+          <pre id="adminRaw"></pre>
+        </article>
+      </section>
+    </main>
+
+    <!-- NAV PARTICIPANTE -->
+    <nav id="participantNav" class="bottom-nav hidden">
+      <button class="nav active" onclick="showParticipantTab('pDashboard')">📊<span>Inicio</span></button>
+      <button class="nav" onclick="showParticipantTab('pDay')">📖<span>Guía</span></button>
+      <button class="nav" onclick="showParticipantTab('pUpload')">📷<span>Prueba</span></button>
+      <button class="nav" onclick="showParticipantTab('pRanking')">🏆<span>Ranking</span></button>
+      <button class="nav" onclick="showParticipantTab('pDiploma')">🎓<span>Diploma</span></button>
+      <button class="nav" onclick="showParticipantTab('pProfile')">👤<span>Perfil</span></button>
+    </nav>
+
+    <!-- NAV ADMIN -->
+    <nav id="adminNav" class="bottom-nav hidden">
+      <button class="nav active" onclick="showAdminTab('aDashboard')">👥<span>Equipo</span></button>
+      <button class="nav" onclick="showAdminTab('aRanking')">🏆<span>Ranking</span></button>
+      <button class="nav" onclick="showAdminTab('aProofs')">📷<span>Pruebas</span></button>
+      <button class="nav" onclick="showAdminTab('aSeason')">⚙️<span>Temporada</span></button>
+    </nav>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

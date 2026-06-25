@@ -1,0 +1,9 @@
+{
+  "name": "Boot Camp Verano TEAMDIAMOND",
+  "short_name": "Boot Camp Verano",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#f6f0df",
+  "theme_color": "#e7b900",
+  "icons": []
+}
